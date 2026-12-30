@@ -6,37 +6,53 @@
 <title>Guyyaa</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:var(--tg-theme-bg-color,#eef1f8);--card:var(--tg-theme-secondary-bg-color,#fff);--text:var(--tg-theme-text-color,#141a33);--muted:var(--tg-theme-hint-color,#69708a);--accent:#2743b8;--sun:#ffc93c}
+:root{--bg:#0d1128;--card:#1a2046;--text:#f6f1e2;--muted:#a7abc6;--accent:#eeb23f;--cream:#fbeec4;--ink:#141a33;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:16px/1.45 system-ui,"Noto Sans Ethiopic",sans-serif;padding:16px 16px calc(24px + env(safe-area-inset-bottom));max-width:460px;margin:auto}
-header{background:linear-gradient(#2743b8,#6f8cf0);color:#fff;border-radius:28px 28px 12px 12px;padding:22px;text-align:center;transition:background .4s}
-header.night{background:linear-gradient(#0c1238,#34337a)}
-#orb{width:44px;height:44px;border-radius:50%;background:var(--sun);margin:0 auto 8px;box-shadow:0 0 30px var(--sun)}
-.night #orb{background:transparent;box-shadow:inset -12px -6px 0 #f4f1ff}
-#clock{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-#today{font-size:19px;font-weight:600;margin-top:6px}
-header small{opacity:.85;display:block}
-nav{display:flex;background:var(--card);border-radius:14px;padding:4px;margin:14px 0}
-button{font:inherit;border:0;cursor:pointer;border-radius:11px;padding:11px;color:inherit;background:transparent}
-nav button{flex:1;font-weight:600}
-nav button[aria-selected=true],.main{background:var(--accent);color:#fff}
-section{background:var(--card);border-radius:20px;padding:18px}
+body{background:var(--bg);color:var(--text);font:16px/1.45 system-ui,"Noto Sans Ethiopic",sans-serif;padding:16px 16px calc(100px + env(safe-area-inset-bottom));max-width:460px;margin:auto}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:transparent;border-radius:12px;padding:11px}
+nav{display:flex;gap:8px;margin:0 0 14px}
+nav button{flex:1;border:1px solid #ffffff44;font-size:14px}
+nav button[aria-selected=true]{background:var(--cream);border-color:var(--cream);color:var(--ink);font-weight:700}
+header{background:radial-gradient(circle at 50% 0,#5b73e0,#222c6b 75%);border-radius:30px;padding:26px 18px;text-align:center;margin-bottom:14px}
+header.night{background:radial-gradient(circle at 50% 0,#343a7a,#141938 75%)}
+#orb{width:52px;height:52px;border-radius:50%;background:#ffc93c;margin:0 auto 8px;box-shadow:0 0 40px #ffc93c}
+.night #orb{background:transparent;box-shadow:inset -13px -7px 0 #fbeec4}
+#clock{font:600 46px Georgia,serif;font-variant-numeric:tabular-nums}
+#today{font:20px Georgia,"Noto Serif Ethiopic",serif;margin-top:6px}
+header small{display:block;opacity:.75}
+section,.hol{background:var(--card);border-radius:22px;padding:18px}
 label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
-input,select{width:100%;font:inherit;color:var(--text);background:var(--bg);border:2px solid transparent;border-radius:12px;padding:11px 8px;min-height:48px}
-:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+input,select{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid #ffffff22;border-radius:12px;padding:11px 8px;min-height:48px}
+:focus-visible{outline:3px solid var(--cream);outline-offset:1px}
 .row{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:8px}
-.swap{display:block;margin:12px auto;font-weight:600;border:2px solid var(--accent)}
-output{display:block;text-align:center;padding:18px 0 14px;font-size:26px;font-weight:800;min-height:96px}
-output small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.actions button{background:var(--bg);font-weight:600}
-.actions .main{background:var(--accent)}
-#langs{margin:0 0 12px}
+.swap{display:block;margin:12px auto;border:1px dashed var(--accent);color:var(--accent)}
+output{display:block;text-align:center;padding:14px 0;font:26px Georgia,"Noto Serif Ethiopic",serif;min-height:92px}
+output small{display:block;font:14px system-ui;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.actions button{border:1px solid #ffffff33}
+.main,.actions .main{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
+h2{font:26px Georgia,"Noto Serif Ethiopic",serif;text-align:center;margin:4px 0 16px}
+.hol{display:flex;align-items:center;gap:14px;margin-bottom:10px;padding:14px}
+.hol div{flex:1}.hol small{display:block;color:var(--muted)}
+.hol b{background:var(--cream);color:var(--ink);border-radius:14px;min-width:58px;text-align:center;padding:8px;font-size:20px}
+.hol b small{color:var(--ink);font-size:11px}
+#bar{position:fixed;left:0;right:0;bottom:0;max-width:460px;margin:auto;background:var(--card);border-radius:24px 24px 0 0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:flex}
+#bar button{flex:1;font-size:22px;opacity:.5}#bar button[aria-current=true]{opacity:1;color:var(--accent)}
+#welcome{position:fixed;inset:0;z-index:5;background:#05081a;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:24px 24px calc(28px + env(safe-area-inset-bottom));max-width:460px;margin:auto}
+#welcome svg{flex:1;min-height:0;width:100%}
+#welcome h1{font-size:30px;line-height:1.3;margin:8px 0 10px}
+#welcome p{color:var(--muted);margin-bottom:22px}
+#start{padding:15px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div id="welcome">
 <nav id="langs" aria-label="Language"><button data-l="om">Afaan Oromoo</button><button data-l="am">አማርኛ</button><button data-l="en">English</button></nav>
+<svg viewBox="0 0 320 300" aria-hidden="true"><circle cx="160" cy="200" r="150" fill="#eeb23f" opacity=".08"/><g stroke="#eeb23f" stroke-width="7" stroke-linecap="round"><path d="M160 62v24" transform="rotate(-75 160 200)"/><path d="M160 62v24" transform="rotate(-50 160 200)"/><path d="M160 62v24" transform="rotate(-25 160 200)"/><path d="M160 62v24" transform="rotate(0 160 200)"/><path d="M160 62v24" transform="rotate(25 160 200)"/><path d="M160 62v24" transform="rotate(50 160 200)"/><path d="M160 62v24" transform="rotate(75 160 200)"/></g><path d="M82 200a78 78 0 0 1 156 0z" fill="#ffc93c"/><path d="M30 214h260M80 240h160M125 266h70" stroke="#fbeec4" stroke-width="8" stroke-linecap="round"/></svg>
+<h1 id="wt"></h1><p id="wp"></p><button class="main" id="start"></button></div>
+<main id="home">
+
 <header id="hero">
  <div id="orb"></div>
  <div id="clock"></div>
@@ -66,6 +82,9 @@ output small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
  <output id="out" aria-live="polite"></output>
  <div class="actions"><button id="copy">Copy</button><button class="main" id="share">Share</button></div>
 </section>
+</main>
+<main id="holidays" hidden><h2 id="htitle"></h2><div id="hlist"></div></main>
+<div id="bar"><button id="bHome" aria-label="Converter" aria-current="true">⌂</button><button id="bHol" aria-label="Holidays" aria-current="false">★</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const tg=window.Telegram&&Telegram.WebApp;
@@ -148,6 +167,24 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(result);$("c
 $("share").onclick=()=>{const url=`https://t.me/share/url?url=${encodeURIComponent(location.href.split("#")[0])}&text=${encodeURIComponent(result)}`;
  tg&&tg.initData?tg.openTelegramLink(url):window.open(url,"_blank")};
 convert();
+</script>
+<script>
+const T={om:["Guyyaa keessan salphaatti beekaa","Guyyaa fi sa'aatii Itoophiyaa iddoo tokkotti.","Jalqabi","Ayyaanota","guyyaa"],
+am:["ቀንዎን በቀላሉ ይወቁ","የኢትዮጵያ ቀንና ሰዓት በአንድ ቦታ።","ጀምር","በዓላት","ቀን"],
+en:["Know your day at a glance","Ethiopian date and time in one place.","Get started","Holidays","days"]};
+/* fixed-date holidays: [month, day, Oromo, Amharic, English] */
+const H=y=>[[1,1,"Waggaa Haaraa","እንቁጣጣሽ","New Year"],[1,17,"Masqala","መስቀል","Meskel"],[4,y%4==0?28:29,"Ayyaana Qillee","ገና","Genna"],[5,11,"Cuuphaa","ጥምቀት","Timket"],[6,23,"Injifannoo Aduwaa","የዓድዋ ድል","Adwa Victory"],[8,23,"Guyyaa Hojjettootaa","የሠራተኞች ቀን","Labour Day"],[8,27,"Guyyaa Arbanyootaa","የአርበኞች ቀን","Patriots' Day"]];
+function extras(){const t=T[lang],k={om:2,am:3,en:4}[lang],today=tick().j,y=toE(today).y;
+ $("wt").textContent=t[0];$("wp").textContent=t[1];$("start").textContent=t[2];$("htitle").textContent=t[3];
+ $("hlist").innerHTML=[y,y+1].flatMap(yr=>H(yr).map(h=>({h,yr,j:ejdn(yr,h[0],h[1])}))).filter(x=>x.j>=today).slice(0,7)
+ .map(x=>`<div class="hol"><b>${x.j-today}<small>${t[4]}</small></b><div>${x.h[k]}<small>${eText({y:x.yr,m:x.h[0],d:x.h[1]})}</small><small>${gText(x.j)}</small></div></div>`).join("")}
+function page(h){$("home").hidden=h;$("holidays").hidden=!h;$("bHome").setAttribute("aria-current",!h);$("bHol").setAttribute("aria-current",h);extras();buzz();scrollTo(0,0)}
+$("bHome").onclick=()=>page(false);$("bHol").onclick=()=>page(true);
+for(const b of $("langs").children)b.addEventListener("click",()=>{$("home").prepend($("langs"));extras();if(!$("welcome").hidden)$("welcome").prepend($("langs"))});
+function enter(){$("welcome").hidden=true;$("home").prepend($("langs"));try{localStorage.setItem("seen","1")}catch(e){}}
+$("start").onclick=()=>{buzz();enter()};
+extras();try{if(localStorage.getItem("seen"))enter()}catch(e){}
+try{tg.setHeaderColor("#0d1128");tg.setBackgroundColor("#0d1128")}catch(e){}
 </script>
 </body>
 </html>
