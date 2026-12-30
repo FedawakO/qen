@@ -173,7 +173,7 @@ const T={om:["Guyyaa keessan salphaatti beekaa","Guyyaa fi sa'aatii Itoophiyaa i
 am:["ቀንዎን በቀላሉ ይወቁ","የኢትዮጵያ ቀንና ሰዓት በአንድ ቦታ።","ጀምር","በዓላት","ቀን"],
 en:["Know your day at a glance","Ethiopian date and time in one place.","Get started","Holidays","days"]};
 /* fixed-date holidays: [month, day, Oromo, Amharic, English] */
-const H=y=>[[1,1,"Waggaa Haaraa","እንቁጣጣሽ","New Year"],[1,17,"Masqala","መስቀል","Meskel"],[4,y%4==0?28:29,"Ayyaana Qillee","ገና","Genna"],[5,11,"Cuuphaa","ጥምቀት","Timket"],[6,23,"Injifannoo Aduwaa","የዓድዋ ድል","Adwa Victory"],[8,23,"Guyyaa Hojjettootaa","የሠራተኞች ቀን","Labour Day"],[8,27,"Guyyaa Arbanyootaa","የአርበኞች ቀን","Patriots' Day"]];
+const H=y=>[[1,1,"Waggaa Haaraa","እንቁጣጣሽ","New Year"],[1,17,"Masqala","መስቀል","Meskel"],[4,y%4==0?28:29,"Ayyaana Qillee","ገና","Genna"],[5,11,"Cuuphaa","ጥምቀት","Timket"],[6,23,"Injifannoo Aduwaa","የዓድዋ ድል","Adwa Victory"],[8,23,"Guyyaa Hojjettootaa","የሠራተኞች ቀን","Labour Day"],[8,27,"Guyyaa Goototaa","የአርበኞች ቀን","Patriots' Day"]];
 function extras(){const t=T[lang],k={om:2,am:3,en:4}[lang],today=tick().j,y=toE(today).y;
  $("wt").textContent=t[0];$("wp").textContent=t[1];$("start").textContent=t[2];$("htitle").textContent=t[3];
  $("hlist").innerHTML=[y,y+1].flatMap(yr=>H(yr).map(h=>({h,yr,j:ejdn(yr,h[0],h[1])}))).filter(x=>x.j>=today).slice(0,7)
