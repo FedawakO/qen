@@ -122,7 +122,7 @@ function tick(){
  const n=new Date(Date.now()+108e5),h=n.getUTCHours();/* EAT = UTC+3 */
  const j=gjdn(n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate());
  $("clock").textContent=`${eHour(h)}:${pad(n.getUTCMinutes())}:${pad(n.getUTCSeconds())} ${ampm(h)}`;
- $("period").textContent=period(h);$("today").textContent=`${L[lang].W[gDate(j).getUTCDay()]}፣ ${eText(toE(j))}`;
+ $("period").textContent=period(h);$("today").textContent=`${L[lang].W[gDate(j).getUTCDay()]}${lang=="am"?"፣":","} ${eText(toE(j))}`;
  $("todayG").textContent=gText(j);$("hero").className=h<6||h>=18?"night":"";
  return{j,h,m:n.getUTCMinutes()};
 }
