@@ -148,6 +148,8 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(result);$("c
 $("share").onclick=()=>{const url=`https://t.me/share/url?url=${encodeURIComponent(location.href.split("#")[0])}&text=${encodeURIComponent(result)}`;
  tg&&tg.initData?tg.openTelegramLink(url):window.open(url,"_blank")};
 convert();
+
+ 
 </script>
 </body>
 </html>
