@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Qen: Ethiopian date and time</title>
+<title>Guyyaa</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:var(--tg-theme-bg-color,#eef1f8);--card:var(--tg-theme-secondary-bg-color,#fff);--text:var(--tg-theme-text-color,#141a33);--muted:var(--tg-theme-hint-color,#69708a);--accent:#2743b8;--sun:#ffc93c}
@@ -13,7 +13,7 @@ header{background:linear-gradient(#2743b8,#6f8cf0);color:#fff;border-radius:28px
 header.night{background:linear-gradient(#0c1238,#34337a)}
 #orb{width:44px;height:44px;border-radius:50%;background:var(--sun);margin:0 auto 8px;box-shadow:0 0 30px var(--sun)}
 .night #orb{background:transparent;box-shadow:inset -12px -6px 0 #f4f1ff}
-#clock{font-size:54px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+#clock{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
 #today{font-size:19px;font-weight:600;margin-top:6px}
 header small{opacity:.85;display:block}
 nav{display:flex;background:var(--card);border-radius:14px;padding:4px;margin:14px 0}
@@ -32,10 +32,6 @@ output small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
 .actions button{background:var(--bg);font-weight:600}
 .actions .main{background:var(--accent)}
 #langs{margin:0 0 12px}
-footer{text-align:center;margin-top:28px}
-footer i{display:block;height:10px;border-radius:5px;margin:0 40px 14px;background:repeating-linear-gradient(135deg,#1f8a4c 0 8px,#ffc93c 8px 16px,#d8343f 16px 24px,var(--accent) 24px 32px)}
-footer span{display:block;color:var(--muted);font-size:14px}
-footer b{display:block;font:italic 700 24px Georgia,"Noto Serif Ethiopic",serif}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -64,26 +60,25 @@ footer b{display:block;font:italic 700 24px Georgia,"Noto Serif Ethiopic",serif}
  <div id="tBox" hidden>
   <label for="time" id="tLabel"></label>
   <input type="time" id="time">
+  <div class="row" id="eTime" hidden><select id="eh" aria-label="Hour"></select><select id="mm" aria-label="Minute"></select><select id="ap" aria-label="AM or PM"><option>AM</option><option>PM</option></select></div>
  </div>
  <button class="swap" id="swap">⇅ Swap direction</button>
  <output id="out" aria-live="polite"></output>
  <div class="actions"><button id="copy">Copy</button><button class="main" id="share">Share</button></div>
 </section>
-<footer><i></i><span id="made"></span><b id="author"></b></footer>
 <script>
-const AUTHOR="Fedawak Obsa";
 const $=id=>document.getElementById(id);
 const tg=window.Telegram&&Telegram.WebApp;
 if(tg){tg.ready();tg.expand()}
 const buzz=()=>{try{tg.HapticFeedback.selectionChanged()}catch(e){}};
 const split=x=>x.split(",");
 const L={
-om:{made:"Kan hojjete",M:split("Fulbaana,Onkololeessa,Sadaasa,Muddee,Amajjii,Guraandhala,Bitootessa,Eebla,Caamsaa,Waxabajjii,Adooleessa,Hagayya,Qaammee"),W:split("Dilbata,Wiixata,Kibxata,Roobii,Kamisa,Jimaata,Sanbata"),P:split("Halkan,Ganama,Waaree booda,Galgala"),
-date:"Guyyaa",time:"Sa'aatii",g:"Guyyaa Faranjii",e:"Guyyaa Itoophiyaa (ji'a, guyyaa, waggaa)",ti:"Sa'aatii idil-addunyaa (Itoophiyaa)",te:"Sa'aatii Itoophiyaa: guyyaaf AM, halkaniif PM filadhu",swap:"Kallattii jijjiiri",copy:"Waraabi",copied:"Waraabameera",fail:"Hin waraabamne",share:"Qoodi",pd:"Guyyaa filadhu",pt:"Sa'aatii filadhu",range:"Waggaa sirrii galchi",ec:"Lakkoofsa Itoophiyaa",gc:"Lakkoofsa Faranjii",hour:"Sa'aatii"},
-am:{made:"የተሰራው በ",M:split("መስከረም,ጥቅምት,ኅዳር,ታኅሣሥ,ጥር,የካቲት,መጋቢት,ሚያዝያ,ግንቦት,ሰኔ,ሐምሌ,ነሐሴ,ጳጉሜን"),W:split("እሑድ,ሰኞ,ማክሰኞ,ረቡዕ,ሐሙስ,ዓርብ,ቅዳሜ"),P:split("ሌሊት,ጠዋት,ከሰዓት,ማታ"),
-date:"ቀን",time:"ሰዓት",g:"የፈረንጅ ቀን",e:"የኢትዮጵያ ቀን (ወር፣ ቀን፣ ዓመት)",ti:"ዓለም አቀፍ ሰዓት (ኢትዮጵያ)",te:"የኢትዮጵያ ሰዓት፦ ለቀን AM፣ ለሌሊት PM ይምረጡ",swap:"አቅጣጫ ቀይር",copy:"ቅዳ",copied:"ተቀድቷል",fail:"አልተቀዳም",share:"አጋራ",pd:"ቀን ይምረጡ",pt:"ሰዓት ይምረጡ",range:"ትክክለኛ ዓመት ያስገቡ",ec:"የኢትዮጵያ አቆጣጠር",gc:"የፈረንጅ አቆጣጠር",hour:"ሰዓት"},
-en:{made:"Made by",M:split("Meskerem,Tikimt,Hidar,Tahsas,Tir,Yekatit,Megabit,Miazia,Ginbot,Sene,Hamle,Nehase,Pagume"),W:split("Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday"),P:split("Late night,Morning,Afternoon,Evening"),
-date:"Date",time:"Time",g:"Gregorian date",e:"Ethiopian date (month, day, year)",ti:"International time (Ethiopia)",te:"Ethiopian time: pick AM for day, PM for night",swap:"Swap direction",copy:"Copy",copied:"Copied",fail:"Copy failed",share:"Share",pd:"Pick a date",pt:"Pick a time",range:"Enter a valid year",ec:"Ethiopian calendar",gc:"Gregorian calendar",hour:""}};
+om:{M:split("Fulbaana,Onkololeessa,Sadaasa,Muddee,Amajjii,Guraandhala,Bitootessa,Eebla,Caamsaa,Waxabajjii,Adooleessa,Hagayya,Qaammee"),W:split("Dilbata,Wiixata,Kibxata,Roobii,Kamisa,Jimaata,Sanbata"),P:split("Halkan,Ganama,Waaree booda,Galgala"),
+date:"Guyyaa",time:"Sa'aatii",g:"Guyyaa Faranjii",e:"Guyyaa Itoophiyaa (ji'a, guyyaa, waggaa)",ti:"Sa'aatii idil-addunyaa (Itoophiyaa)",te:"Sa'aatii Itoophiyaa",swap:"Kallattii jijjiiri",copy:"Waraabi",copied:"Waraabameera",fail:"Hin waraabamne",share:"Qoodi",pd:"Guyyaa filadhu",pt:"Sa'aatii filadhu",range:"Waggaa sirrii galchi",ec:"Lakkoofsa Itoophiyaa",gc:"Lakkoofsa Faranjii",hour:"Sa'aatii"},
+am:{M:split("መስከረም,ጥቅምት,ኅዳር,ታኅሣሥ,ጥር,የካቲት,መጋቢት,ሚያዝያ,ግንቦት,ሰኔ,ሐምሌ,ነሐሴ,ጳጉሜን"),W:split("እሑድ,ሰኞ,ማክሰኞ,ረቡዕ,ሐሙስ,ዓርብ,ቅዳሜ"),P:split("ሌሊት,ጠዋት,ከሰዓት,ማታ"),
+date:"ቀን",time:"ሰዓት",g:"የፈረንጅ ቀን",e:"የኢትዮጵያ ቀን (ወር፣ ቀን፣ ዓመት)",ti:"ዓለም አቀፍ ሰዓት (ኢትዮጵያ)",te:"የኢትዮጵያ ሰዓት",swap:"አቅጣጫ ቀይር",copy:"ቅዳ",copied:"ተቀድቷል",fail:"አልተቀዳም",share:"አጋራ",pd:"ቀን ይምረጡ",pt:"ሰዓት ይምረጡ",range:"ትክክለኛ ዓመት ያስገቡ",ec:"የኢትዮጵያ አቆጣጠር",gc:"የፈረንጅ አቆጣጠር",hour:"ሰዓት"},
+en:{M:split("Meskerem,Tikimt,Hidar,Tahsas,Tir,Yekatit,Megabit,Miazia,Ginbot,Sene,Hamle,Nehase,Pagume"),W:split("Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday"),P:split("Late night,Morning,Afternoon,Evening"),
+date:"Date",time:"Time",g:"Gregorian date",e:"Ethiopian date (month, day, year)",ti:"International time (Ethiopia)",te:"Ethiopian time",swap:"Swap direction",copy:"Copy",copied:"Copied",fail:"Copy failed",share:"Share",pd:"Pick a date",pt:"Pick a time",range:"Enter a valid year",ec:"Ethiopian calendar",gc:"Gregorian calendar",hour:""}};
 /* Gregorian month names, January first */
 const GM={om:split("Amajjii,Guraandhala,Bitootessa,Eebla,Caamsaa,Waxabajjii,Adooleessa,Hagayya,Fulbaana,Onkololeessa,Sadaasa,Muddee"),am:split("ጃንዩወሪ,ፌብሩወሪ,ማርች,ኤፕሪል,ሜይ,ጁን,ጁላይ,ኦገስት,ሴፕቴምበር,ኦክቶበር,ኖቬምበር,ዲሴምበር"),en:split("January,February,March,April,May,June,July,August,September,October,November,December")};
 let lang="om";
@@ -100,6 +95,7 @@ const pad=n=>String(n).padStart(2,"0");
 /* Ethiopian clock: 6 hours behind the international clock face */
 const eHour=h=>(h+6)%12||12;
 const period=h=>L[lang].P[Math.floor(h/6)];
+const ampm=h=>h<12?"AM":"PM";
 const std=(h,m)=>`${h%12||12}:${pad(m)} ${h<12?"AM":"PM"}`;
 
 let mode="date",toEth=true,result="";
@@ -115,28 +111,32 @@ function convert(){
   show(eText(toE(j)),`${L[lang].W[gDate(j).getUTCDay()]}, ${L[lang].ec}`)}
  else if(date){const y=+$("ey").value;if(y<1893||y>2192)return show(L[lang].range,"1893–2192");
   const j=ejdn(y,+$("em").value,+$("ed").value);show(gText(j),L[lang].gc)}
- else{const v=$("time").value;if(!v)return show(L[lang].pt,"");let[h,m]=v.split(":").map(Number);
-  if(toEth)show(`${eHour(h)}:${pad(m)} ${L[lang].hour}`,period(h));
-  else{/* AM = day (starts 6:00), PM = night (starts 18:00) */
-   const g=((h<12?6:18)+(h%12))%24;show(std(g,m),`${eHour(g)}:${pad(m)} ${period(g)}`)}}
+ else{$("time").hidden=!toEth;$("eTime").hidden=toEth;
+  const v=toEth?$("time").value:"0:0";if(!v)return show(L[lang].pt,"");let[h,m]=v.split(":").map(Number);
+  if(toEth)show(`${eHour(h)}:${pad(m)} ${L[lang].hour} ${ampm(h)}`,period(h));
+  else{/* AM/PM are the same moment's international AM/PM */
+   const g=(+$("eh").value+6)%12+($("ap").value=="PM"?12:0),min=+$("mm").value;
+   show(std(g,min),`${eHour(g)}:${pad(min)} ${ampm(g)}, ${period(g)}`)}}
 }
 function tick(){
  const n=new Date(Date.now()+108e5),h=n.getUTCHours();/* EAT = UTC+3 */
  const j=gjdn(n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate());
- $("clock").textContent=`${eHour(h)}:${pad(n.getUTCMinutes())}:${pad(n.getUTCSeconds())}`;
+ $("clock").textContent=`${eHour(h)}:${pad(n.getUTCMinutes())}:${pad(n.getUTCSeconds())} ${ampm(h)}`;
  $("period").textContent=period(h);$("today").textContent=`${L[lang].W[gDate(j).getUTCDay()]}፣ ${eText(toE(j))}`;
  $("todayG").textContent=gText(j);$("hero").className=h<6||h>=18?"night":"";
  return{j,h,m:n.getUTCMinutes()};
 }
 function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}
  const t=L[l],m=$("em").value;document.documentElement.lang=l;
- for(const[id,k]of[["tabD","date"],["tabT","time"],["gLabel","g"],["eLabel","e"],["swap","swap"],["copy","copy"],["share","share"],["made","made"]])$(id).textContent=t[k];
+ for(const[id,k]of[["tabD","date"],["tabT","time"],["gLabel","g"],["eLabel","e"],["swap","swap"],["copy","copy"],["share","share"]])$(id).textContent=t[k];
  $("em").innerHTML=t.M.map((x,i)=>`<option value="${i+1}">${x}</option>`).join("");if(m)$("em").value=m;
  for(const b of $("langs").children)b.setAttribute("aria-selected",b.dataset.l==l);
  tick();if($("ed").value)convert()}
 for(const b of $("langs").children)b.onclick=()=>{buzz();setLang(b.dataset.l)};
 const now=tick(),e=toE(now.j);setInterval(tick,1000);
-$("author").textContent=AUTHOR;
+const opts=(n,f)=>Array.from({length:n},(_,i)=>`<option value="${f(i)}">${pad(f(i))}</option>`).join("");
+$("eh").innerHTML=opts(12,i=>i+1);$("mm").innerHTML=opts(60,i=>i);
+$("eh").value=eHour(now.h);$("mm").value=now.m;$("ap").value=ampm(now.h);
 setLang(lang);
 $("greg").value=gDate(now.j).toISOString().slice(0,10);
 $("ey").value=e.y;$("em").value=e.m;days();$("ed").value=e.d;
@@ -148,8 +148,6 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(result);$("c
 $("share").onclick=()=>{const url=`https://t.me/share/url?url=${encodeURIComponent(location.href.split("#")[0])}&text=${encodeURIComponent(result)}`;
  tg&&tg.initData?tg.openTelegramLink(url):window.open(url,"_blank")};
 convert();
-
- 
 </script>
 </body>
 </html>
